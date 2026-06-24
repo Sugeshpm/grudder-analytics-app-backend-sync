@@ -1,0 +1,30 @@
+name: Deploy GA-Sync-API (Prototype Prod) to EC2
+
+on:
+  push:
+    branches:
+      - prototype-production # adjust if needed
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Deploy to EC2
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ec2-user
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            cd ~/ga-prototype/prod/grudder-analytics-app-backend-sync
+            source venv/bin/activate
+            git pull
+            pip install -r requirements.txt
+            kill -9 $(sudo lsof -t -i:4001)
+            nohup uvicorn main:app --host 0.0.0.0 --port 4001 > app.log 2>&1 </dev/null &
+            exit 0

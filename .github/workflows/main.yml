@@ -1,0 +1,30 @@
+name: Deploy FastAPI to EC2
+
+on:
+  push:
+    branches:
+      - internal-prod # adjust if needed
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Deploy to EC2
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ec2-user
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            cd ~/grudder_analytics_internal_backend_prod/grudder-analytics-app-backend-sync
+            git pull
+            source venv/bin/activate
+            pip install -r requirements.txt
+            kill -9 $(sudo lsof -t -i:9000)
+            nohup uvicorn main:app --host 0.0.0.0 --port 9000 > app.log 2>&1 </dev/null &
+            exit 0

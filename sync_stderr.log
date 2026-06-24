@@ -1,0 +1,48 @@
+INFO:     Started server process [11576]
+INFO:     Waiting for application startup.
+2026-06-23 15:39:28,993 - app_logger - INFO - \U0001f680 Successfully connected to the database.
+2026-06-23 15:39:29,030 - app_logger - INFO - \U0001f6e0\ufe0f Initiating scheduler...
+2026-06-23 15:39:29,086 - app_logger - INFO - \u23f3 Scheduler Triggred with schedule time: 1:30
+2026-06-23 15:39:29,416 - app_logger - INFO - \u2705 Scheduler started.
+2026-06-23 15:39:29,461 - app_logger - INFO - \U0001f517 WebSocket manager started.
+2026-06-23 15:39:29,511 - app_logger - INFO - \U0001f680 Grudder Analytics Sync server is starting.
+2026-06-23 15:39:29,536 - app_logger - INFO - Initializing webhook scheduler
+2026-06-23 15:39:29,647 - app_logger - INFO - Found 0 webhook schedulers to initialize
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:4001 (Press CTRL+C to quit)
+INFO:     ('127.0.0.1', 54202) - "WebSocket /ws" [accepted]
+2026-06-23 15:43:43,028 - app_logger - INFO - \U0001f4e1 WebSocket connected: Address(host='127.0.0.1', port=54202)
+INFO:     connection open
+2026-06-23 15:58:43,155 - app_logger - INFO - Starting integration sync for ID: 69945ee90af6dd01dc86259d
+2026-06-23 15:58:43,517 - app_logger - INFO - Integration sync scheduled with job ID: 4ba69b871a8748ed84de2a76573fb08e for integration ID: 69945ee90af6dd01dc86259d
+2026-06-23 15:58:43,621 - app_logger - INFO - \U0001f552 Job status: {"integration_id": "69945ee90af6dd01dc86259d", "job_id": "4ba69b871a8748ed84de2a76573fb08e", "status": "started", "start_time": "2026-06-23 15:58:43"}
+2026-06-23 15:58:43,622 - app_logger - INFO - \U0001f504 Sync process started for integrationId 69945ee90af6dd01dc86259d, status set to PENDING.
+HTTP error occurred: Code 200 - (#200) Ad account owner has NOT grant ads_management or ads_read permission, refer to https://developers.facebook.com/docs/marketing-api/get-started/authorization/#permissions-and-features for details.
+2026-06-23 15:58:45,359 - app_logger - ERROR - \u274c Error processing entity campaign for integration 69945ee90af6dd01dc86259d: 403: (#200) Ad account owner has NOT grant ads_management or ads_read permission, refer to https://developers.facebook.com/docs/marketing-api/get-started/authorization/#permissions-and-features for details.
+2026-06-23 15:58:45,754 - app_logger - INFO - \U0001f504 Sync progress reset for integration 69945ee90af6dd01dc86259d
+2026-06-23 15:58:45,756 - app_logger - ERROR - \u274c Error in process_integrations function for integrationId 69945ee90af6dd01dc86259d: 403: (#200) Ad account owner has NOT grant ads_management or ads_read permission, refer to https://developers.facebook.com/docs/marketing-api/get-started/authorization/#permissions-and-features for details.
+Job "MetaServices.process_integrations (trigger: date[2026-06-23 15:58:43 IST], next run at: 2026-06-23 15:58:43 IST)" raised an exception
+Traceback (most recent call last):
+  File "E:\Grudder-analytics-app\grudder-analytics-app-backend-sync\app\services\meta\identities.py", line 77, in get_active_identities
+    response.raise_for_status()
+  File "E:\Grudder-analytics-app\grudder-analytics-app-backend-sync\venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '403 Forbidden' for url 'https://graph.facebook.com/v23.0/act_595908223808883/insights?access_token=EAAOezPEi5xQBQnxKEGhkoGbDUkuVIOZCid6JQuqXKhznJSXF30HRFD7ZBunltWQi9ercqvkAAYR5PBpR3jGr8KeMHIKht8TqbbNZA90Q8D247WGLghOoaRgFK5SmYrZBZAUZAQ3qp1gZC029nn0yAbyCYn8U5ZC5xZAWUPODNoG2ysKAt1UAUfK8fO91brZAhF&level=campaign&fields=campaign_id&limit=1000&time_range=%7B%22since%22%3A%222026-06-21%22%2C%22until%22%3A%222026-06-23%22%7D&filtering=%5B%7B%22field%22%3A%22spend%22%2C%22operator%22%3A%22GREATER_THAN%22%2C+%22value%22%3A0%7D%2C+%7B%22field%22%3A%22impressions%22%2C%22operator%22%3A%22GREATER_THAN%22%2C+%22value%22%3A0%7D%5D'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\Grudder-analytics-app\grudder-analytics-app-backend-sync\venv\Lib\site-packages\apscheduler\executors\base.py", line 181, in run_coroutine_job
+    retval = await job.func(*job.args, **job.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Grudder-analytics-app\grudder-analytics-app-backend-sync\app\pipeline\meta.py", line 81, in process_integrations
+    active_identities_id = await self.identity_services.get_active_identities(entity_id, integrationId, access_token, onboarded_date, current_time, start_date=None, end_date= None, last_sync_date=last_sync_date_for_entity)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Grudder-analytics-app\grudder-analytics-app-backend-sync\app\services\meta\identities.py", line 101, in get_active_identities
+    raise HTTPException(status_code=e.response.status_code, detail=error_message)
+fastapi.exceptions.HTTPException: 403: (#200) Ad account owner has NOT grant ads_management or ads_read permission, refer to https://developers.facebook.com/docs/marketing-api/get-started/authorization/#permissions-and-features for details.
+2026-06-23 15:58:45,972 - app_logger - INFO - \U0001f552 Job status: {"integration_id": "69945ee90af6dd01dc86259d", "job_id": "4ba69b871a8748ed84de2a76573fb08e", "status": "failed", "exception": "403: (#200) Ad account owner has NOT grant ads_management or ads_read permission, refer to https://developers.facebook.com/docs/marketing-api/get-started/authorization/#permissions-and-features for details."}
+2026-06-23 15:59:40,597 - app_logger - INFO - \u274c WebSocket disconnected: Address(host='127.0.0.1', port=54202)
+INFO:     connection closed
+INFO:     Shutting down
